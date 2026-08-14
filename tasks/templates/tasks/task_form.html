@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>{% if task %}Edit Task{% else %}Create Task{% endif %}</title></head>
+<body>
+<h1>{% if task %}Edit Task{% else %}Create Task{% endif %}</h1>
+<form method="POST">
+    {% csrf_token %}
+    <div>
+        <label>Title</label>
+        <input type="text" name="title" value="{{ task.title|default:'' }}" required>
+    </div>
+    <div>
+        <label>Description</label>
+        <textarea name="description">{{ task.description|default:'' }}</textarea>
+    </div>
+    <button type="submit">Save</button>
+</form>
+<a href="{% url 'task_list' %}">Cancel</a>
+</body>
+</html>

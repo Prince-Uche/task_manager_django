@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ task.title }}</title></head>
+<body>
+<h1>{{ task.title }}</h1>
+<p>{{ task.description }}</p>
+<p>Status: {% if task.completed %}Completed{% else %}Pending{% endif %}</p>
+<a href="{% url 'task_update' task.id %}">Edit</a><br>
+<a href="{% url 'task_delete' task.id %}">Delete</a><br>
+<a href="{% url 'task_list' %}">Back to tasks</a>
+</body>
+</html>

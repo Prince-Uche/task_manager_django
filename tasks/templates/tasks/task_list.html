@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Task Manager</title></head>
+<body>
+<h1>Task Manager</h1>
+<a href="{% url 'task_create' %}">Create Task</a>
+<hr>
+{% if tasks %}
+    {% for task in tasks %}
+        <div>
+            <h2><a href="{% url 'task_detail' task.id %}">{{ task.title }}</a></h2>
+            <p>{{ task.description }}</p>
+            {% if task.completed %}
+                <strong>Completed</strong>
+            {% else %}
+                <strong>Pending</strong>
+                <form method="POST" action="{% url 'task_complete' task.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Mark Complete</button>
+                </form>
+            {% endif %}
+        </div>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>No tasks yet.</p>
+{% endif %}
+</body>
+</html>
